@@ -113,7 +113,7 @@ export default makeScene2D(function* (view) {
 	}
 
 	yield belt().y(200, 3, easeOutCubic)
-	yield* loopUntilSlide('🏭', function* () {
+	yield* loopUntilSlide('🐾,🍓,🚓', function* () {
 		yield* belt().x(-SPACING, 0.35, linear)
 		yield belt().x(0)
 	})
@@ -180,25 +180,25 @@ export default makeScene2D(function* (view) {
 	view.add(secondBursts)
 
 	yield* associationBurst(firstBursts, robot(), ['🐶', '🐱', '🐰'], -45)
-	yield* beginSlide('🐾')
+	// yield* beginSlide('🐾')
 
 	yield* associationBurst(firstBursts, robot(), ['🍎', '🍌', '🍇'], 45)
-	yield* beginSlide('🍓')
+	// yield* beginSlide('🍓')
 
 	yield* associationBurst(firstBursts, robot(), ['🚗', '🚲', '✈️'], 135)
-	yield* beginSlide('🚓')
+	yield* beginSlide('[🐾,🍓,🚓]')
 
 	yield* firstBursts.opacity(0, 1)
 	firstBursts.remove()
 
 	yield* associationBurst(secondBursts, robot(), ['🐶', '🐱', '🐰'], -45, true)
-	yield* beginSlide('[🐾]')
+	// yield* beginSlide('[🐾]')
 
 	yield* associationBurst(secondBursts, robot(), ['🍎', '🍌', '🍇'], 45, true)
-	yield* beginSlide('[🍓]')
+	// yield* beginSlide('[🍓]')
 
 	yield* associationBurst(secondBursts, robot(), ['🚗', '🚲', '✈️'], 135, true)
-	yield* beginSlide('[🚓]')
+	yield* beginSlide('❌')
 
 	yield* secondBursts.opacity(0, 1)
 	secondBursts.remove()
